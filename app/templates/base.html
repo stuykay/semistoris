@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Онлайн-библиотека{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Онлайн-библиотека</a>
+      <nav class="nav-links">
+        <a href="/">Каталог</a>
+        {% if current_user and current_user.role == "Администратор" %}
+          <a href="/books/new">Добавить книгу</a>
+          <a href="/books/import">Импорт файла</a>
+        {% endif %}
+        {% if current_user %}
+          <a href="/favorites">Избранное</a>
+          <span class="user-badge">{{ current_user.nickname }} ({{ current_user.role }})</span>
+          <form method="post" action="/logout" class="inline-form">
+            <button type="submit" class="btn btn-secondary btn-sm">Выйти</button>
+          </form>
+        {% else %}
+          <a href="/login">Вход</a>
+          <a href="/register" class="btn btn-primary btn-sm">Регистрация</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="live-alert" class="alert alert-success hidden" role="status"></div>
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

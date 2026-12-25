@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Импорт книг{% endblock %}
+{% block content %}
+<h1>Импорт книг из файла (CSV / JSON)</h1>
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="stack-form">
+  <input type="file" name="file" accept=".csv,.json" required />
+  <button type="submit" class="btn btn-primary">Импортировать</button>
+</form>
+{% endblock %}

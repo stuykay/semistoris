@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{% if book %}Редактирование{% else %}Новая книга{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if book %}Редактировать книгу{% else %}Добавить книгу{% endif %}</h1>
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+<form method="post" class="stack-form">
+  <label>Название <input type="text" name="title" required value="{{ book.title if book else '' }}" /></label>
+  <label>Имя автора <input type="text" name="author_first_name" required value="{{ book.author.first_name if book else '' }}" /></label>
+  <label>Фамилия автора <input type="text" name="author_last_name" required value="{{ book.author.last_name if book else '' }}" /></label>
+  <label>Жанр <input type="text" name="genre_name" required value="{{ book.genre.name if book else '' }}" /></label>
+  <button type="submit" class="btn btn-primary">Сохранить</button>
+</form>
+{% endblock %}

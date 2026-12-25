@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — Онлайн-библиотека{% endblock %}
+{% block content %}
+<article class="book-detail">
+  <h1>{{ book.title }}</h1>
+  <p><strong>Автор:</strong> {{ book.author.first_name }} {{ book.author.last_name }}</p>
+  <p><strong>Жанр:</strong> {{ book.genre.name }}</p>
+  <p><strong>Прочтений:</strong> {{ book.read_count }}</p>
+
+  <div class="detail-actions">
+    {% if current_user %}
+      <button type="button" class="fav-btn {% if is_favorite %}is-favorite{% endif %}" data-book-id="{{ book.id }}">
+        {% if is_favorite %}Убрать из избранного{% else %}В избранное{% endif %}
+      </button>
+    {% endif %}
+    {% if current_user and current_user.role == "Администратор" %}
+      <a href="/books/{{ book.id }}/edit" class="btn btn-secondary">Редактировать</a>
+      <form method="post" action="/books/{{ book.id }}/delete" class="inline-form">
+        <button type="submit" class="btn btn-danger">Удалить</button>
+      </form>
+    {% endif %}
+    <a href="/">← Назад в каталог</a>
+  </div>
+</article>
+{% endblock %}
